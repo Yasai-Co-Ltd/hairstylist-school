@@ -40,7 +40,7 @@
     --cut-card-corner: #{space(6)};
 
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto auto;
     min-width: 0;
     padding: 1px;
     background: none;
@@ -106,6 +106,7 @@
     display: grid;
     grid-template-columns: var(--training-year-width) minmax(0, 1fr);
     gap: var(--training-timeline-gap);
+    align-items: baseline;
     padding-block: space(5);
   }
 
@@ -131,19 +132,17 @@
 
   &__year {
     position: relative;
-    display: flex;
-    align-items: center;
-    align-self: start;
     font-family: $font-num;
     font-size: fluid(18, 22);
     font-style: italic;
     font-weight: 700;
     line-height: 1;
+    letter-spacing: 0;
     color: color(pink);
     white-space: nowrap;
   }
 
-  // 丸は行全体ではなく、年次ラベル自身の中央に合わせる。
+  // 丸は行全体ではなく、月ラベル自身の中央に合わせる。
   &__year::before {
     position: absolute;
     top: 50%;
@@ -158,7 +157,10 @@
   }
 
   &__year span {
+    // Georgiaの4・5は下に伸びるため、月の数字は高さがそろう書体で組む。
+    font-family: "Times New Roman", serif;
     font-size: var(--training-year-size);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   &__step-title {
@@ -177,11 +179,8 @@
     display: grid;
     gap: space(3);
     align-items: center;
-    margin: space(2) space(3) space(3);
+    margin: space(2) space(3);
     padding: space(4);
-    font-size: fluid(15, 16);
-    font-weight: 700;
-    line-height: 1.8;
     background: color(pink-pale);
     border-radius: radius(sm);
   }
@@ -190,6 +189,7 @@
     justify-self: start;
     padding: space(1) space(3);
     font-size: 16px;
+    font-weight: 700;
     color: color(white);
     background: color(pink-deep);
     border-radius: radius(sm);
@@ -201,8 +201,9 @@
   }
 
   &__note {
-    margin-top: space(4);
-    font-size: 13px;
+    margin: 0 space(3) space(3);
+    font-size: fluid(12, 13);
+    font-feature-settings: "palt";
     line-height: 1.8;
     color: color(muted);
   }
@@ -252,7 +253,16 @@
   @include mq(lg) {
     &__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: space(6);
+      gap: 0 space(6);
+    }
+
+    // 見出しから注記までの各行を共有し、本文が折り返しても7月欄をそろえる。
+    @supports (grid-template-rows: subgrid) {
+      &__list > li,
+      &__card {
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+      }
     }
 
     &__card-header {
@@ -309,6 +319,7 @@
 
       &__goal {
         grid-template-columns: minmax(0, 1fr);
+        align-content: start;
       }
 
       &__symbol {
