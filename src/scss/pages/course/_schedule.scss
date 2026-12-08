@@ -92,64 +92,6 @@
     place-items: center;
   }
 
-  &__day {
-    max-width: 1040px;
-    margin-top: fluid(48, 80);
-    margin-inline: auto;
-  }
-
-  &__day-card {
-    --cut-card-corner: #{space(6)};
-
-    padding: 1px;
-  }
-
-  &__day &__day-header {
-    min-height: 0;
-
-    @include mq(md) {
-      grid-template-columns: max-content minmax(0, 1fr);
-      align-items: baseline;
-    }
-  }
-
-  &__day &__day-list {
-    --training-year-width: #{fluid(104, 152)};
-    --training-year-size: #{fluid(17, 24)};
-    --training-timeline-gap: #{space(4)};
-
-    margin-inline: fluid(8, 24);
-  }
-
-  // 時刻の行ボックスと研修例の縦線の起点を揃え、本文が折り返しても点をずらさない。
-  &__day &__day-row {
-    align-items: start;
-  }
-
-  &__day &__day-time {
-    font-size: var(--training-year-size);
-  }
-
-  &__day-task {
-    padding-inline-start: space(1);
-    font-size: fluid(15, 16);
-    font-weight: 700;
-    line-height: 1.6;
-  }
-
-  &__day-row--rest &__day-time,
-  &__day-row--rest &__day-task {
-    color: color(muted);
-  }
-
-  &__day-row--rest &__day-time::before {
-    background: color(muted);
-  }
-
-  &__day-note {
-    margin-top: space(3);
-  }
-
   @include mq-down(lg) {
     &__table-wrap:not(.is-scroll-end)::after {
       position: absolute;
@@ -164,22 +106,6 @@
   }
 
   @include mq(lg) {
-    &__day &__day-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(3, auto);
-      grid-auto-flow: column;
-      column-gap: space(8);
-    }
-
-    // 左列の末尾で縦線を終え、右列の15:00から新しい線を始める。
-    &__day-row:nth-child(3):not(:last-child) {
-      border-bottom: 0;
-
-      &::after {
-        content: none;
-      }
-    }
-
     &__hint {
       display: none;
     }

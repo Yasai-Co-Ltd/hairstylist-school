@@ -1,5 +1,9 @@
 @use "../../foundation" as *;
 
+$step-title-size: fluid(18, 22);
+$step-title-leading: 1.6;
+$timeline-dot-size: 10px;
+
 .p-course-training {
   padding-top: 0;
 
@@ -26,14 +30,35 @@
   }
 
   &__list {
+    --training-group-gap: #{space(10)};
+
+    position: relative;
     display: grid;
-    gap: space(8);
+    gap: var(--training-group-gap);
     margin-top: fluid(32, 56);
   }
 
+  &__list::before,
+  &__list > li + li::before {
+    position: absolute;
+    background: color(pink);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
   &__list > li {
+    position: relative;
     display: grid;
     min-width: 0;
+  }
+
+  @include mq-down(lg) {
+    &__list > li + li::before {
+      inset: calc(var(--training-group-gap) / -2) 0 auto;
+      height: 1px;
+      content: "";
+      transform: translateY(-50%);
+    }
   }
 
   &__card {
@@ -142,18 +167,22 @@
     white-space: nowrap;
   }
 
-  // 丸は行全体ではなく、月ラベル自身の中央に合わせる。
-  &__year::before {
+  &__year::before,
+  &__card--day &__step::before {
     position: absolute;
-    top: 50%;
-    left: calc(100% + var(--training-timeline-gap) / 2);
     z-index: 1;
-    width: 10px;
-    height: 10px;
+    width: $timeline-dot-size;
+    height: $timeline-dot-size;
     content: "";
     background: color(pink);
     border-radius: radius(pill);
     transform: translate(-50%, -50%);
+  }
+
+  // CASEの丸は月ラベル自身の中央に合わせる。
+  &__year::before {
+    top: 50%;
+    left: calc(100% + var(--training-timeline-gap) / 2);
   }
 
   &__year span {
@@ -164,9 +193,9 @@
   }
 
   &__step-title {
-    font-size: fluid(18, 22);
+    font-size: $step-title-size;
     font-weight: 700;
-    line-height: 1.6;
+    line-height: $step-title-leading;
   }
 
   &__description {
@@ -202,12 +231,6 @@
 
   &__note {
     margin: 0 space(3) space(3);
-  }
-
-  @include mq-down(md) {
-    &__step-title {
-      letter-spacing: 0;
-    }
   }
 
   // 320pxなど狭い画面では、折り返し禁止の見出しがカードからはみ出すため解除する
@@ -249,13 +272,28 @@
   @include mq(lg) {
     &__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 space(6);
+      gap: 0 fluid(64, 80);
+    }
+
+    &__list::before {
+      inset: 0 auto 0 50%;
+      width: 1px;
+      content: "";
+      transform: translateX(-50%);
     }
 
     // 見出しから注記までの各行を共有し、本文が折り返しても7月欄をそろえる。
+    &__list > li {
+      grid-template-rows: 1fr 1fr;
+    }
+
     @supports (grid-template-rows: subgrid) {
-      &__list > li,
-      &__card {
+      &__list > li {
+        grid-row: span 6;
+        grid-template-rows: subgrid;
+      }
+
+      &__card:not(&__card--day) {
         grid-row: span 5;
         grid-template-rows: subgrid;
       }
@@ -321,6 +359,188 @@
       &__symbol {
         display: none;
       }
+    }
+  }
+
+  // 一日のカードはCASEの外枠・見出し・注記を共有し、タイムラインの並びだけ変える。
+  &__card--day {
+    grid-template-rows: auto auto 1fr auto;
+    margin-top: space(6);
+  }
+
+  &__card--day:has(> &__goal--topics) {
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  &__goal--topics {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(2);
+    align-content: center;
+    padding-block: space(3);
+  }
+
+  &__topics {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: space(1) space(3);
+    align-items: baseline;
+    font-size: fluid(15, 16);
+    line-height: 1.8;
+  }
+
+  &__card--day &__card-header {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+  }
+
+  &__day-subtitle {
+    display: block;
+    font-size: fluid(13, 20);
+    font-feature-settings: "palt";
+  }
+
+  &__card--day > &__audience {
+    margin: space(4) space(4) 0;
+  }
+
+  &__card--day &__steps {
+    --training-year-size: #{fluid(16, 20)};
+    --training-day-time-width: #{fluid(64, 76)};
+    --training-day-gap: #{space(3)};
+    --training-day-spacer: calc(var(--training-day-gap) + #{$timeline-dot-size} / 2);
+    --training-day-rail: calc(var(--training-day-time-width) + var(--training-day-spacer));
+    --training-day-row-padding: #{space(5)};
+    --training-day-dot: calc(
+      var(--training-day-row-padding) + #{$step-title-size} * #{$step-title-leading} / 2
+    );
+
+    grid-template-rows: none;
+    align-content: start;
+
+    @include mq(md) {
+      --training-day-gap: #{space(4)};
+    }
+  }
+
+  &__card--day &__step {
+    grid-template-columns:
+      var(--training-day-time-width)
+      calc(var(--training-day-spacer) * 2)
+      minmax(0, 1fr) fluid(24, 36);
+    gap: 0;
+    align-items: start;
+    padding-block: var(--training-day-row-padding);
+  }
+
+  // 縦線の始点と終点を、各行の本文1行目に合わせたドットで止める。
+  &__card--day &__step::before {
+    top: var(--training-day-dot);
+    left: var(--training-day-rail);
+  }
+
+  &__card--day &__steps &__step::after {
+    position: absolute;
+    inset: 0 auto -1px var(--training-day-rail);
+    width: 1px;
+    content: "";
+    background: color(pink);
+    transform: translateX(-50%);
+  }
+
+  &__card--day &__steps &__step:first-child::after {
+    top: var(--training-day-dot);
+  }
+
+  &__card--day &__steps &__step:last-child::after {
+    bottom: auto;
+    height: var(--training-day-dot);
+  }
+
+  &__card--day &__year::before {
+    content: none;
+  }
+
+  &__step > &__step-title {
+    grid-column: 3;
+    padding-inline-end: space(2);
+
+    @include mq-down(xl) {
+      font-feature-settings: "palt";
+    }
+  }
+
+  &__year > &__goal-label {
+    display: block;
+    width: 100%;
+    padding: space(1);
+    font-style: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  &__day-icon {
+    width: 100%;
+    height: auto;
+    align-self: center;
+    color: color(pink);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+  }
+
+  &__step[data-break] &__step-title,
+  &__step[data-break] &__day-icon {
+    color: color(muted);
+  }
+
+  &__step[data-break] &__goal-label,
+  &__step[data-break]::before {
+    background: color(muted);
+  }
+
+  @include mq-down(md) {
+    &__step-title {
+      letter-spacing: 0;
+    }
+
+    &__step > &__step-title {
+      padding-inline-end: 0;
+    }
+
+    &__card--day &__card-header {
+      column-gap: space(2);
+    }
+
+    &__card--day &__case {
+      display: grid;
+      justify-items: center;
+      padding-right: space(1);
+      border-right: 1px solid color(pink);
+    }
+
+    &__card--day &__number {
+      font-size: 36px;
+    }
+  }
+
+  // 375px未満では、長い語句だけをカードからはみ出させない。
+  @media (width < 375px) {
+    &__card--day &__step-title .u-nowrap {
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+  }
+
+  @include mq(xl) {
+    &__card:not(&__card--day) &__card-header {
+      column-gap: space(4);
+    }
+
+    &__card--day > &__audience {
+      margin-inline: space(5);
     }
   }
 }
