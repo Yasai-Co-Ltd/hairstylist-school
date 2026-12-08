@@ -202,10 +202,6 @@
 
   &__note {
     margin: 0 space(3) space(3);
-    font-size: fluid(12, 13);
-    font-feature-settings: "palt";
-    line-height: 1.8;
-    color: color(muted);
   }
 
   @include mq-down(md) {

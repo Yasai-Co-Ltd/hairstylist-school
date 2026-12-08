@@ -21,6 +21,7 @@
 @use "components/cut-card";
 @use "components/page-hero";
 @use "components/teacher-card";
+@use "components/note";
 
 // Project（ページ固有。pages/<ページ名>/ にセクション単位で置く）
 @use "pages/top/hero";

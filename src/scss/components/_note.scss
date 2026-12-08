@@ -1,0 +1,8 @@
+@use "../foundation" as *;
+
+.c-note {
+  font-size: fluid(12, 13);
+  font-feature-settings: "palt";
+  line-height: 1.8;
+  color: color(muted);
+}
