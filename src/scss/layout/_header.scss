@@ -33,13 +33,13 @@
 
   img {
     display: block;
-    width: fluid(228, 244);
+    width: fluid(272, 291);
     max-width: 100%;
     height: auto;
 
-    // PCはナビが横に並ぶため、1024pxで200px → 1440pxで244pxに抑える
+    // PCはナビと並ぶため、1024px付近ではロゴ幅を抑える。
     @include mq(lg) {
-      width: clamp(200px, 91.7px + 10.58vw, 244px);
+      width: clamp(220px, 45.2px + 17.1vw, 291px);
     }
   }
 }

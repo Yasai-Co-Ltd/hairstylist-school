@@ -11,7 +11,7 @@ const partialsDir = resolve(root, "src/partials");
 const base = process.env.BASE_PATH ?? "/hairstylist-school/";
 // OGPのURLは絶対URLが必要。独自ドメインへ移す場合は SITE_ORIGIN=https://example.jp も指定する。
 const siteOrigin = process.env.SITE_ORIGIN ?? "https://yasai-co-ltd.github.io";
-const SITE_NAME = "東京通信美容学校";
+const SITE_NAME = "東京通信美容専門学校";
 const OGP_IMAGE = { path: "images/common/ogp.jpg", width: 1200, height: 630 };
 
 // ページのHTMLファイルから、サイト内のパス（"/" や "/about/"）を求める
