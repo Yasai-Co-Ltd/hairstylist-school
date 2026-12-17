@@ -112,9 +112,7 @@
     }
 
     li:not(:last-child)::after {
-      top: 50%;
-      left: calc(100% - space(5));
-      transform: translateY(-50%) rotate(-45deg);
+      content: none;
     }
 
     li > span {
