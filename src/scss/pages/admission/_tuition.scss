@@ -1,0 +1,44 @@
+@use "../../foundation" as *;
+
+.p-admission-tuition {
+  &__panel {
+    margin-top: space(6);
+    padding: fluid(16, 40);
+    text-align: center;
+    background: color(pink-pale);
+    border-radius: radius(sm);
+    font-size: fluid(14, 16);
+  }
+
+  .c-tuition-formula {
+    align-items: stretch;
+    margin: 0 0 space(5);
+
+    p {
+      display: grid;
+      align-content: center;
+      gap: space(2);
+      background: color(white);
+      border-radius: radius(sm);
+    }
+
+    b {
+      align-self: center;
+      color: color(pink-deep);
+    }
+
+    p:last-child {
+      align-content: start;
+      padding: space(2) 0 0;
+      overflow: hidden;
+      background: color(pink-deep);
+      border-color: color(pink-deep);
+      color: color(white);
+    }
+
+    p:last-child strong {
+      padding-block: space(2);
+      background: color(white);
+    }
+  }
+}

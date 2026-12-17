@@ -165,7 +165,13 @@
     &__attendance {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0;
+      align-items: stretch;
+    }
+
+    &__attendance > p {
+      display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     &__attendance > p:not(:last-child) {

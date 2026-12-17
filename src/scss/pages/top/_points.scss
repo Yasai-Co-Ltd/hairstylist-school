@@ -6,9 +6,15 @@
   &__intro {
     padding-block: fluid(24, 40);
     text-align: center;
-    font-weight: 700;
-    font-size: fluid(14, 20);
+    font-size: fluid(15, 18);
     text-wrap: balance;
+  }
+
+  &__message {
+    margin-bottom: space(4);
+    font-size: fluid(22, 36);
+    font-weight: 700;
+    line-height: 1.5;
 
     strong {
       color: color(pink-deep);

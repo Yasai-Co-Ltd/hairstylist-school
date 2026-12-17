@@ -5,57 +5,121 @@
 
   &__list {
     display: grid;
-    gap: space(7);
-    margin-top: space(8);
-    text-align: center;
+    gap: space(6);
+    margin-top: space(7);
     font-weight: 700;
     font-size: fluid(14, 16);
-
-    @include mq(lg) {
-      grid-template-columns: repeat(6, 1fr);
-      gap: space(5);
-    }
   }
 
   li {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: fluid(8, 16);
     align-items: center;
-    gap: space(2);
-    padding: space(4) space(1);
-    border: 1px solid color(line-light);
-    border-radius: radius(sm);
+    padding: space(4) space(3);
+    isolation: isolate;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: color(pink-pale);
+      border-radius: radius(sm);
+    }
   }
 
   li:last-child {
-    background: color(pink-pale);
-    border-color: color(pink);
+    color: color(pink-deep);
+
+    &::before {
+      background: color(pink-light);
+    }
   }
 
   li:not(:last-child)::after {
     position: absolute;
-    content: "";
+    top: calc(100% + space(2));
+    left: calc(50% - space(1));
     width: space(3);
     height: space(3);
+    content: "";
     border-right: 2px solid color(pink);
     border-bottom: 2px solid color(pink);
     transform: rotate(45deg);
-    top: calc(100% + space(3));
-
-    @include mq(lg) {
-      top: 50%;
-      left: calc(100% + space(1));
-      transform: translateY(-50%) rotate(-45deg);
-    }
-  }
-
-  svg {
-    color: color(pink);
   }
 
   b {
-    font: italic 700 fluid(28, 32) / 1.2 $font-num;
-    color: color(pink);
+    display: grid;
+    place-items: center;
+    width: fluid(32, 44);
+    aspect-ratio: 1;
+    font: italic 700 fluid(16, 22) / 1 $font-num;
+    color: color(white);
+    background: color(pink-deep);
+    border-radius: 50%;
+  }
+
+  svg {
+    width: fluid(32, 48);
+    height: auto;
+    color: color(pink-deep);
+  }
+
+  @include mq(lg) {
+    &__list {
+      grid-template-columns: repeat(6, 1fr);
+      gap: space(1);
+      margin-top: space(9);
+      text-align: center;
+    }
+
+    li {
+      --notch: #{space(4)};
+      --tip: #{space(4)};
+
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      justify-items: center;
+      padding: space(7) space(4) space(5);
+      line-height: 1.5;
+
+      &::before {
+        clip-path: polygon(
+          0 0,
+          calc(100% - var(--tip)) 0,
+          100% 50%,
+          calc(100% - var(--tip)) 100%,
+          0 100%,
+          var(--notch) 50%
+        );
+      }
+
+      &:first-child {
+        --notch: 0px;
+      }
+
+      &:last-child {
+        --tip: 0px;
+      }
+    }
+
+    b {
+      position: absolute;
+      top: 0;
+      transform: translateY(-50%);
+    }
+
+    li:not(:last-child)::after {
+      top: 50%;
+      left: calc(100% - space(5));
+      transform: translateY(-50%) rotate(-45deg);
+    }
+
+    li > span {
+      align-self: start;
+      text-wrap: balance;
+    }
   }
 }

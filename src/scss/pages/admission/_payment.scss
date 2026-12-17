@@ -3,6 +3,13 @@
 .p-admission-payment {
   padding-top: fluid(64, 80);
 
+  @include mq-down(md) {
+    .c-section-head__label {
+      gap: space(4);
+      letter-spacing: 0.05em;
+    }
+  }
+
   &__grid {
     display: grid;
     gap: space(8);
