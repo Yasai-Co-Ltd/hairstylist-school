@@ -1,112 +1,57 @@
 @use "../../foundation" as *;
 
 .p-admission-guidelines {
-  padding-block: space(9);
-
   &__grid {
     display: grid;
-    gap: space(8);
-  }
+    gap: space(6);
+    margin-top: space(7);
+    align-items: start;
 
-  &__copy {
-    position: relative;
-    min-width: 0;
+    @include mq(lg) {
+      grid-template-columns: 1.25fr 1fr;
+    }
   }
 
   &__table {
     width: 100%;
-    margin-top: space(8);
     border-collapse: collapse;
-    font-size: fluid(15, 16);
-    line-height: 1.5;
+    font-size: fluid(14, 16);
 
     th,
     td {
-      padding: space(2) space(4);
       border: 1px solid color(line-light);
-    }
-
-    th {
-      width: 32%;
-      min-width: 120px;
-      background: color(pink-pale);
-      font-weight: 700;
+      padding: space(3) fluid(4, 16);
       text-align: left;
     }
 
-    th span {
-      display: flex;
-      gap: space(3);
-      align-items: center;
-    }
-
-    th img {
-      flex-shrink: 0;
-      width: space(6);
-      height: space(6);
-      object-fit: contain;
-    }
-
-    td {
-      background: color(white);
+    th {
+      background: color(pink-pale);
+      width: 33%;
     }
   }
 
-  &__board {
-    display: none;
+  .c-cut-card {
+    padding-inline: fluid(12, 32);
   }
 
-  &__photo {
-    margin: 0;
+  h3 {
+    font-size: fluid(20, 24);
+    text-align: center;
+    color: color(pink);
   }
 
-  &__photo .c-photo__frame {
-    --photo-ratio: 588 / 425;
+  li {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    margin-top: space(5);
+    font-size: fluid(14, 16);
+    font-weight: 700;
   }
 
-  @include mq(lg) {
-    &__grid {
-      grid-template-columns: 1.08fr 1fr;
-      gap: space(11);
-      align-items: end;
-    }
-
-    &__photo {
-      margin-top: -#{space(9)};
-    }
-
-    &__board {
-      position: absolute;
-      top: -#{space(9)};
-      right: -#{space(5)};
-      display: block;
-      width: 132px;
-      height: auto;
-    }
-
-    &__table th,
-    &__table td {
-      height: 52px;
-    }
-
-    &__table td {
-      padding-inline: space(6);
-    }
-  }
-
-  @include mq-down(md) {
-    &__table th img {
-      width: space(5);
-      height: space(5);
-    }
-
-    &__table th,
-    &__table td {
-      padding-inline: space(2);
-    }
-
-    &__table th span {
-      gap: space(2);
-    }
+  svg {
+    flex-shrink: 0;
+    color: color(pink);
+    width: fluid(32, 40);
   }
 }

@@ -169,9 +169,55 @@
                       説明会申込み
                     </label>
                   </div>
+                  <div class="p-contact-form__option">
+                    <input
+                      type="radio"
+                      class="p-contact-form__radio"
+                      name="purpose"
+                      id="purpose-corporate"
+                      value="corporate"
+                      required
+                      autocomplete="off"
+                      aria-describedby="purpose-error"
+                    />
+                    <label class="p-contact-form__choice" for="purpose-corporate">
+                      <svg
+                        width="40"
+                        height="40"
+                        viewBox="0 0 32 32"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 13l4-8h18l4 8ZM6 13v14h20V13M12 27v-9h8v9" />
+                      </svg>
+                      <span>法人・サロン様のご相談</span>
+                    </label>
+                  </div>
                 </div>
                 <p class="p-contact-form__error" id="purpose-error" hidden></p>
               </fieldset>
+              <div class="p-contact-form__field" data-corporate-field hidden>
+                <label class="p-contact-form__label" for="contact-company">
+                  会社名・サロン名
+                  <span class="p-contact-form__badge">必須</span>
+                </label>
+                <input
+                  class="p-contact-form__input"
+                  type="text"
+                  id="contact-company"
+                  name="company"
+                  autocomplete="organization"
+                  disabled
+                  maxlength="100"
+                  data-validate="company"
+                  aria-describedby="contact-company-error"
+                />
+                <p class="p-contact-form__error" id="contact-company-error" hidden></p>
+              </div>
               <div class="p-contact-form__field">
                 <label class="p-contact-form__label" for="contact-name">
                   お名前

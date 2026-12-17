@@ -1,157 +1,61 @@
 @use "../../foundation" as *;
 
 .p-admission-flow {
-  padding-block: fluid(56, 80);
-  background: color(pink-pale);
+  background: color(white);
 
   &__list {
     display: grid;
-    gap: space(5);
+    gap: space(7);
     margin-top: space(8);
+    text-align: center;
+    font-weight: 700;
+    font-size: fluid(14, 16);
+
+    @include mq(lg) {
+      grid-template-columns: repeat(6, 1fr);
+      gap: space(5);
+    }
   }
 
-  &__card {
+  li {
     position: relative;
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
-    gap: space(4);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    min-width: 0;
-    padding: space(5) space(4);
-    background: color(white);
-    border: 1px solid color(pink);
+    gap: space(2);
+    padding: space(4) space(1);
+    border: 1px solid color(line-light);
+    border-radius: radius(sm);
   }
 
-  &__step {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    padding-right: space(4);
-    border-right: 1px solid color(pink);
-    font-family: $font-en;
-    font-size: fluid(14, 20);
-    font-weight: 700;
+  li:last-child {
+    background: color(pink-pale);
+    border-color: color(pink);
   }
 
-  &__number {
-    font-family: $font-num;
-    font-size: fluid(40, 68);
-    font-style: italic;
-    line-height: 1.17;
+  li:not(:last-child)::after {
+    position: absolute;
+    content: "";
+    width: space(3);
+    height: space(3);
+    border-right: 2px solid color(pink);
+    border-bottom: 2px solid color(pink);
+    transform: rotate(45deg);
+    top: calc(100% + space(3));
+
+    @include mq(lg) {
+      top: 50%;
+      left: calc(100% + space(1));
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+
+  svg {
     color: color(pink);
-    letter-spacing: -0.03em;
-    white-space: nowrap;
   }
 
-  &__copy {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-  }
-
-  &__copy h3 {
-    font-size: fluid(22, 28);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  &__copy p {
-    margin-top: space(2);
-    font-size: fluid(15, 16);
-    line-height: 1.8;
-  }
-
-  &__icon {
-    display: none;
-  }
-
-  &__card:last-child {
-    color: color(white);
-    background: color(pink);
-  }
-
-  &__card:last-child &__step {
-    border-color: color(white);
-  }
-
-  &__card:last-child &__number {
-    color: color(white);
-  }
-
-  @include mq(md) {
-    &__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: space(7) space(8);
-    }
-
-    &__card:last-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @include mq(lg) {
-    &__card {
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap: space(6);
-      min-height: 168px;
-      padding: space(5) space(6);
-    }
-
-    &__step {
-      padding-right: space(6);
-    }
-
-    &__icon {
-      position: absolute;
-      right: space(4);
-      bottom: space(4);
-      display: block;
-      width: 80px;
-      height: auto;
-    }
-
-    &__card:first-child &__icon {
-      width: 112px;
-    }
-
-    &__card:last-child {
-      min-height: 144px;
-    }
-
-    &__card:last-child &__icon {
-      right: space(11);
-      width: 140px;
-      bottom: space(3);
-    }
-
-    &__card:not(:nth-child(4)) &__copy {
-      padding-right: space(10);
-    }
-  }
-
-  @include mq(lg) {
-    @include mq-down(xl) {
-      &__card {
-        padding-inline: space(4);
-        grid-template-columns: 80px minmax(0, 1fr);
-        gap: space(4);
-      }
-
-      &__step {
-        padding-right: space(4);
-      }
-
-      &__number {
-        font-size: 48px;
-      }
-
-      &__icon {
-        display: none;
-      }
-
-      &__card:not(:nth-child(4)) &__copy {
-        padding-right: 0;
-      }
-    }
+  b {
+    font: italic 700 fluid(28, 32) / 1.2 $font-num;
+    color: color(pink);
   }
 }

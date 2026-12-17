@@ -1,0 +1,26 @@
+@use "../../foundation" as *;
+
+.p-admission-actions {
+  text-align: center;
+  padding-bottom: space(10);
+
+  h2 {
+    font-size: fluid(20, 24);
+    margin-bottom: space(2);
+  }
+
+  &__buttons {
+    display: grid;
+    gap: space(5);
+    margin-top: space(6);
+
+    @include mq(lg) {
+      grid-template-columns: 1fr 1fr 1.5fr;
+    }
+  }
+
+  .c-button {
+    width: 100%;
+    font-size: fluid(16, 18);
+  }
+}

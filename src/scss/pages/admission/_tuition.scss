@@ -1,75 +1,48 @@
 @use "../../foundation" as *;
 
 .p-admission-tuition {
-  padding-bottom: 0;
+  &__formula {
+    display: grid;
+    align-items: center;
+    text-align: center;
+    gap: space(3);
+    margin-block: space(6);
+    font-size: fluid(14, 16);
+    font-weight: 700;
 
-  &__hint {
-    margin-top: space(6);
-    font-size: 13px;
-    color: color(muted);
-  }
+    @include mq(lg) {
+      grid-template-columns: 1fr auto 1fr auto 1.25fr;
+    }
 
-  &__scroll {
-    max-width: 100%;
-    margin-top: space(3);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-  }
+    p {
+      padding-block: space(4);
+    }
 
-  &__table {
-    width: 100%;
-    min-width: 760px;
-    border-collapse: collapse;
-    font-size: fluid(15, 16);
-    line-height: 1.5;
-
-    th,
-    td {
-      height: 52px;
-      padding: space(3) space(6);
-      border: 1px solid color(line-light);
+    strong {
+      display: block;
+      font-size: fluid(28, 40);
+      line-height: 1.4;
       white-space: nowrap;
     }
 
-    th {
-      text-align: left;
-      background: color(pink-pale);
+    small {
+      font-size: fluid(16, 20);
     }
 
-    td {
-      background: color(white);
+    b {
+      font-size: fluid(24, 32);
+      line-height: 1;
     }
 
-    td:not(:first-child) {
-      text-align: right;
+    p:last-child {
+      border: 2px solid color(pink);
+      border-radius: radius(sm);
+      color: color(pink-deep);
     }
 
-    thead th:last-child,
-    tbody tr:last-child td:last-child {
-      font-weight: 700;
-      color: color(white);
-      background: color(pink);
-    }
-
-    tbody tr:last-child td:not(:last-child) {
-      background: color(pink-pale);
-    }
-  }
-
-  &__note {
-    margin-top: space(5);
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  @include mq(lg) {
-    &__hint {
-      display: none;
-    }
-
-    &__scroll {
-      max-width: 960px;
-      margin-top: space(7);
+    p:last-child strong {
+      color: color(pink);
+      font-size: fluid(36, 52);
     }
   }
 }

@@ -105,13 +105,28 @@
     font-size: fluid(20, 30);
   }
 
+  &__detail {
+    display: grid;
+    white-space: nowrap;
+    margin-top: space(3);
+    font-size: fluid(13, 14);
+  }
+
   &__support {
+    color: color(pink-deep);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-offset: space(1);
     margin-top: space(5);
     margin-bottom: space(8);
     font-size: fluid(15, 16);
     font-weight: 500;
     line-height: 1.8;
     letter-spacing: 0.03em;
+  }
+
+  &__support span {
+    white-space: nowrap;
   }
 
   &__schedules {

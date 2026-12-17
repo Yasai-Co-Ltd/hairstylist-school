@@ -53,6 +53,8 @@
 @use "pages/admission/flow" as admission-flow;
 @use "pages/admission/tuition" as admission-tuition;
 @use "pages/admission/payment" as admission-payment;
+@use "pages/admission/corporate";
+@use "pages/admission/actions";
 @use "pages/admission/faq" as admission-faq;
 @use "pages/contact/hero" as contact-hero;
 @use "pages/contact/form" as contact-form;

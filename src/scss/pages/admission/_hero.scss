@@ -68,3 +68,24 @@
     }
   }
 }
+
+.p-admission-hero__capacity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(5);
+  padding: space(4);
+  background: color(pink-pale);
+  color: color(pink-deep);
+  font-weight: 700;
+
+  strong {
+    font: italic 700 fluid(48, 68) / 1.17 $font-num;
+    color: color(pink);
+    letter-spacing: -0.03em;
+  }
+
+  small {
+    font: 700 fluid(22, 28) / 1.4 $font-jp;
+  }
+}

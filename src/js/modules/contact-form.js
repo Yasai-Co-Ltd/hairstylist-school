@@ -9,6 +9,7 @@ export function initContactForm() {
 
   const messageFor = (field) => {
     const kind = field.dataset.validate;
+    if (field.disabled) return "";
     if ((kind === "postal" || kind === "address") && !field.required) return "";
     if (kind === "purpose") {
       return form.querySelector('[name="purpose"]:checked') ? "" : "ご用件を選択してください。";
@@ -19,6 +20,7 @@ export function initContactForm() {
     if (!field.value.trim()) {
       const labels = {
         name: "お名前",
+        company: "会社名・サロン名",
         kana: "フリガナ",
         phone: "電話番号",
         postal: "郵便番号",
@@ -48,11 +50,19 @@ export function initContactForm() {
     return !message;
   };
 
+  const companyField = form.querySelector("[data-corporate-field]");
+  const company = companyField.querySelector("[data-validate]");
   const brochureFields = [...form.querySelectorAll("[data-brochure-field]")];
   const postal = fields.find((field) => field.dataset.validate === "postal");
   const postalPattern = postal.getAttribute("pattern");
-  const syncBrochureRequirements = () => {
-    const needsAddress = form.querySelector('[name="purpose"]:checked')?.value === "brochure";
+  const syncPurposeRequirements = () => {
+    const purpose = form.querySelector('[name="purpose"]:checked')?.value;
+    const needsAddress = purpose === "brochure";
+    const needsCompany = purpose === "corporate";
+    companyField.hidden = !needsCompany;
+    company.disabled = !needsCompany;
+    company.required = needsCompany;
+    if (!needsCompany) validate(company);
     for (const wrapper of brochureFields) {
       const field = wrapper.querySelector("[data-validate]");
       field.required = needsAddress;
@@ -67,7 +77,7 @@ export function initContactForm() {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    syncBrochureRequirements();
+    syncPurposeRequirements();
     submitted = true;
     const invalid = validateAll();
     if (invalid.length) {
@@ -80,7 +90,7 @@ export function initContactForm() {
   });
 
   const revalidate = () => {
-    syncBrochureRequirements();
+    syncPurposeRequirements();
     if (submitted) {
       const invalid = validateAll();
       status.textContent = invalid.length
@@ -97,7 +107,7 @@ export function initContactForm() {
     (radio) => radio.value === requestedPurpose,
   );
   if (initialPurpose) initialPurpose.checked = true;
-  syncBrochureRequirements();
+  syncPurposeRequirements();
   form.noValidate = true;
   submit.disabled = false;
 }
