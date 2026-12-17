@@ -4,6 +4,12 @@
   padding-block: fluid(56, 80);
   background: color(pink-pale);
 
+  @include mq-down(md) {
+    .c-section-head__emphasis {
+      letter-spacing: 0;
+    }
+  }
+
   &__intro {
     margin-top: space(5);
     font-size: fluid(18, 24);

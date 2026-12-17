@@ -22,6 +22,8 @@
 @use "components/page-hero";
 @use "components/teacher-card";
 @use "components/note";
+@use "components/capacity";
+@use "components/tuition-formula";
 
 // Project（ページ固有。pages/<ページ名>/ にセクション単位で置く）
 @use "pages/top/hero";
@@ -45,13 +47,11 @@
 @use "pages/course/skills";
 @use "pages/course/salon";
 @use "pages/course/training";
-@use "pages/course/flow";
-@use "pages/course/support";
+@use "pages/course/consultation";
 @use "pages/admission/hero" as admission-hero;
 @use "pages/admission/nav" as admission-nav;
 @use "pages/admission/guidelines" as admission-guidelines;
 @use "pages/admission/flow" as admission-flow;
-@use "pages/admission/tuition" as admission-tuition;
 @use "pages/admission/payment" as admission-payment;
 @use "pages/admission/corporate";
 @use "pages/admission/actions";

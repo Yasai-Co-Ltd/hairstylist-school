@@ -74,6 +74,14 @@
     display: none;
   }
 
+  &__capacity {
+    color: color(pink-deep);
+    font-weight: 700;
+    font-size: fluid(14, 16);
+    text-align: center;
+    margin-block: space(3);
+  }
+
   &__price {
     display: flex;
     flex-wrap: wrap;

@@ -71,13 +71,7 @@
           />
         </div>
       </section>
-      <p class="p-admission-hero__capacity">
-        初年度募集定員
-        <strong>
-          20
-          <small>名</small>
-        </strong>
-      </p>
+      <!-- @include capacity.html -->
       <nav class="p-admission-nav l-container" aria-label="入学案内・学費のページ内ナビ">
         <ul class="p-admission-nav__list">
           <li>
@@ -412,31 +406,7 @@
             <!-- prettier-ignore -->
             <h2 class="c-section-head__title" id="tuition-heading">卒業までに<span class="c-section-head__emphasis">必要な費用</span></h2>
           </header>
-          <div class="p-admission-tuition__formula">
-            <p>
-              入学金＋3年間の授業料
-              <strong>
-                852,000
-                <small>円</small>
-              </strong>
-            </p>
-            <b>＋</b>
-            <p>
-              国家試験受験料（参考）
-              <strong>
-                25,000
-                <small>円</small>
-              </strong>
-            </p>
-            <b>＝</b>
-            <p>
-              費用合計（参考）
-              <strong>
-                877,000
-                <small>円</small>
-              </strong>
-            </p>
-          </div>
+          <!-- @include tuition-formula.html -->
           <p>※学費の納入方法・内訳、教材費は確定後にご案内します。</p>
         </div>
       </section>
@@ -548,7 +518,7 @@
           </div>
           <div class="p-admission-corporate__panel">
             <h3>費用シミュレーション</h3>
-            <div class="p-admission-tuition__formula">
+            <div class="c-tuition-formula">
               <p>
                 学費（参考）
                 <strong>

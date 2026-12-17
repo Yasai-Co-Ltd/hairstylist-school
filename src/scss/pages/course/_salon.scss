@@ -9,8 +9,15 @@
     display: none;
   }
 
+  &__intro {
+    margin-top: space(5);
+    font-size: fluid(16, 20);
+    font-weight: 700;
+  }
+
   &__list {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: space(5);
     margin-top: fluid(32, 56);
   }
@@ -21,9 +28,22 @@
     background: color(surface);
   }
 
-  @include mq(md) {
+  @include mq-down(md) {
     &__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: space(4) space(3);
+    }
+
+    &__card .c-teacher-card__content {
+      padding: space(2) space(1) space(3);
+      text-align: center;
+    }
+
+    &__card .c-teacher-card__name {
+      font-size: fluid(18, 22);
+    }
+
+    &__card .c-teacher-card__specialty {
+      letter-spacing: 0;
     }
   }
 

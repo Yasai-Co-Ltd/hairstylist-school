@@ -1,0 +1,39 @@
+@use "../../foundation" as *;
+
+.p-course-consultation {
+  background: color(white);
+
+  &__capacity {
+    margin-block: space(6);
+    text-align: center;
+  }
+
+  &__capacity > p:last-child {
+    margin-top: space(4);
+    font-size: fluid(16, 20);
+    font-weight: 700;
+  }
+
+  &__fees {
+    padding: fluid(24, 40) fluid(12, 40);
+    border: 1px solid color(pink-light);
+    border-radius: radius(sm);
+    text-align: center;
+    font-size: fluid(14, 16);
+
+    h3 {
+      font-size: fluid(20, 24);
+    }
+  }
+
+  &__actions {
+    display: grid;
+    gap: space(5);
+    margin: space(7) auto 0;
+    max-width: 768px;
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

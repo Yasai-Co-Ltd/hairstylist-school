@@ -1,191 +1,214 @@
 @use "../../foundation" as *;
 
 .p-course-curriculum {
-  &__head {
-    position: relative;
-  }
-
-  &__script,
-  &__decoration {
-    display: none;
-  }
+  background: color(white);
+  padding-top: fluid(40, 64);
 
   &__intro {
     margin-top: space(5);
     font-size: fluid(18, 24);
-    line-height: 1.5;
+    font-weight: 700;
   }
 
-  &__timeline {
+  &__flow {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+    margin-block: space(6);
+    padding: space(4);
+    border-radius: radius(sm);
+    background: color(pink-pale);
+    font-weight: 700;
+    text-align: center;
+    font-size: fluid(15, 18);
+
+    li:last-child {
+      color: color(pink-deep);
+    }
+
+    li:not(:last-child)::after {
+      display: block;
+      margin-top: space(2);
+      content: "↓";
+      color: color(pink);
+    }
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-evenly;
+
+      li:not(:last-child)::after {
+        display: inline;
+        margin-left: fluid(24, 64);
+        content: "→";
+      }
+    }
+  }
+
+  &__matrix {
     display: grid;
-    gap: space(6);
-    margin-top: fluid(32, 56);
+    gap: space(5);
+    font-size: fluid(15, 16);
+  }
+
+  &__rail {
+    display: none;
   }
 
   &__year {
-    position: relative;
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
-    gap: space(3);
-    align-items: center;
+    border-radius: radius(sm);
+    border: 1px solid color(pink);
+    overflow: hidden;
 
-    &:not(:last-child)::after {
-      position: absolute;
-      top: calc(50% + #{space(6)});
-      bottom: calc(-50% - #{space(6)} + #{space(6)});
-      left: 25px;
-      z-index: 0;
-      width: 2px;
+    h3 {
+      display: grid;
+      place-content: center;
+      padding-block: space(3);
+      text-align: center;
+      background: color(pink);
+      color: color(white);
+      font-size: fluid(18, 20);
+      font-weight: 800;
+    }
+
+    h3 span {
+      font-size: fluid(22, 28);
+    }
+
+    dt {
+      padding: space(4) space(3) 0;
+      font-weight: 700;
+      color: color(pink-deep);
+    }
+
+    dd {
+      padding: space(2) space(3) space(4);
+    }
+
+    dd:last-child {
+      font-weight: 700;
+    }
+
+    dd:not(:last-child) {
+      border-bottom: 1px solid color(pink-light);
+    }
+
+    li {
+      padding-left: space(4);
+      position: relative;
+    }
+
+    li::before {
       content: "";
+      position: absolute;
+      top: 0.65em;
+      left: 0;
+      width: space(2);
+      height: space(2);
+      border-radius: radius(pill);
       background: color(pink);
     }
   }
 
-  &__year-label {
-    font-size: fluid(16, 32);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  &__card {
-    padding: space(5) space(4);
-  }
-
-  &__card-head {
-    display: grid;
-    gap: space(2);
-
-    p {
-      font-family: $font-en;
-      font-size: fluid(18, 28);
-      font-weight: 700;
-      line-height: 1.4;
-      color: color(pink);
+  // PCは年度ごとの定義リストを同じ行にそろえ、左端に共通の見出しを表示。
+  @include mq(lg) {
+    &__matrix {
+      grid-template-columns: 0.8fr repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      gap: 0 space(3);
     }
 
-    h3 {
-      font-size: fluid(22, 28);
+    &__rail,
+    &__year {
+      display: grid;
+      grid-row: 1 / 5;
+      grid-template-rows: subgrid;
+    }
+
+    &__rail {
+      grid-column: 1;
+      grid-row: 2 / 5;
+    }
+
+    &__rail p {
+      align-content: center;
+      padding: space(3);
+      background: color(pink-pale);
+      color: color(pink-deep);
       font-weight: 700;
-      line-height: 1.4;
+      text-align: center;
+      border-bottom: 1px solid color(white);
+    }
+
+    &__year dl {
+      display: grid;
+      grid-row: 2 / 5;
+      grid-template-rows: subgrid;
+    }
+
+    &__year dt {
+      @include visually-hidden;
+    }
+
+    &__year dd {
+      align-content: center;
+      padding: space(5) fluid(12, 24);
     }
   }
 
-  &__studies {
+  &__career {
+    margin-block: fluid(48, 80) space(6);
+  }
+
+  &__subtitle {
+    margin-top: space(4);
+    font-size: fluid(22, 32);
+  }
+
+  &__paths {
     display: grid;
     gap: space(5);
-    margin-top: space(5);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  &__study {
+  &__path {
     display: flex;
-    gap: space(3);
-    align-items: start;
+    flex-direction: column;
+    gap: space(4);
+    padding: fluid(20, 40);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
 
     h4 {
-      font-size: fluid(18, 22);
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    ul {
-      margin-top: space(2);
-      font-size: fluid(15, 16);
-      line-height: 1.5;
-    }
-  }
-
-  &__icon {
-    display: grid;
-    flex-shrink: 0;
-    width: 40px;
-    min-height: 40px;
-    place-items: center;
-    color: color(pink);
-  }
-
-  &__goal {
-    display: grid;
-    gap: space(2);
-    margin-top: space(5);
-    padding: space(3);
-    font-size: fluid(15, 22);
-    font-weight: 700;
-    line-height: 1.5;
-    background: color(pink-light);
-
-    strong {
-      color: color(pink-deep);
-    }
-  }
-
-  @include mq(lg) {
-    &__script {
-      position: absolute;
-      right: 24%;
-      bottom: -#{space(5)};
-      display: block;
-      width: 336px;
-      height: auto;
-    }
-
-    &__decoration {
-      position: absolute;
-      top: 0;
-      right: space(10);
-      display: block;
-      width: 176px;
-      height: auto;
-      transform: rotate(6.56deg);
-    }
-
-    &__year {
-      grid-template-columns: 128px minmax(0, 1fr);
-      gap: space(4);
-
-      &:not(:last-child)::after {
-        left: 63px;
-      }
-    }
-
-    &__year-label {
+      font-size: fluid(22, 28);
       text-align: center;
     }
 
-    &__card {
-      min-height: 288px;
-      padding: space(6) space(7);
+    p {
+      font-size: fluid(15, 16);
+      margin-bottom: space(2);
     }
 
-    &__card-head {
-      display: flex;
-      gap: space(6);
-      align-items: center;
-
-      p {
-        padding-right: space(6);
-        border-right: 1px solid color(pink);
-      }
+    .c-button {
+      align-self: center;
+      font-size: fluid(15, 18);
+      padding-inline: space(4);
+      margin-top: auto;
     }
+  }
 
-    &__studies {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: space(7);
-    }
-
-    &__study:first-child {
-      padding-right: space(5);
-      border-right: 1px solid color(line-light);
-    }
-
-    &__goal {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: space(5);
-      padding: space(2) space(5);
-
-      strong {
-        padding-right: space(5);
-        border-right: 1px solid color(pink);
-      }
-    }
+  &__support {
+    margin-top: space(6);
+    text-align: center;
+    font-size: fluid(16, 20);
+    font-weight: 700;
   }
 }

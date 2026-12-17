@@ -3,6 +3,18 @@
 .p-top-points {
   border-block: 1px solid color(line-dark);
 
+  &__intro {
+    padding-block: fluid(24, 40);
+    text-align: center;
+    font-weight: 700;
+    font-size: fluid(14, 20);
+    text-wrap: balance;
+
+    strong {
+      color: color(pink-deep);
+    }
+  }
+
   &__list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
