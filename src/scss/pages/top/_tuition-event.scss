@@ -137,6 +137,21 @@
     white-space: nowrap;
   }
 
+  // 説明会の日程が未確定の間に出す案内
+  &__pending {
+    font-size: fluid(20, 26);
+    font-weight: 700;
+    line-height: 1.6;
+    color: color(pink);
+  }
+
+  &__pending-note {
+    margin-top: space(3);
+    margin-bottom: space(6);
+    font-size: fluid(15, 16);
+    line-height: 1.8;
+  }
+
   &__schedules {
     margin-bottom: space(4);
   }

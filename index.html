@@ -1101,7 +1101,13 @@
                 decoding="async"
               />
             </header>
-            <ul class="p-top-tuition-event__schedules">
+            <!-- prettier-ignore -->
+            <p class="p-top-tuition-event__pending"><span class="u-nowrap">説明会の日程は、</span><span class="u-nowrap">決まり次第お知らせします。</span></p>
+            <p class="p-top-tuition-event__pending-note">
+              入学相談は、個別に随時受け付けています。学校や学び方について知りたい方は、お気軽にお問い合わせください。
+            </p>
+            <!-- 説明会の日程が未確定のため非表示。日付・時間を入れたら hidden を外し、上の案内文を消す -->
+            <ul class="p-top-tuition-event__schedules" hidden>
               <li class="p-top-tuition-event__schedule">
                 <div class="p-top-tuition-event__datetime">
                   <img
@@ -1186,9 +1192,9 @@
             </ul>
             <a
               class="c-button c-button--primary c-button--solid c-button--l c-button--block p-top-tuition-event__button"
-              href="/contact/?purpose=event"
+              href="/contact/?purpose=consultation"
             >
-              説明会に申し込む
+              入学相談を申し込む
               <span class="c-button__icon" aria-hidden="true">
                 <svg class="c-button__chevron" viewBox="0 0 24 24" fill="none">
                   <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" />

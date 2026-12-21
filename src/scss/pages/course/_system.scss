@@ -90,6 +90,11 @@
     border-radius: radius(sm);
   }
 
+  // 通学日数が未確定の間は非表示にする（display: grid が hidden を上書きするため）
+  &__attendance[hidden] {
+    display: none;
+  }
+
   &__attendance-label {
     display: flex;
     gap: space(4);

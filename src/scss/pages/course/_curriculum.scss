@@ -205,6 +205,107 @@
     }
   }
 
+  // 進路カード内：卒業後のステップアップ例と活躍の場
+  &__future {
+    display: grid;
+    gap: space(2);
+    padding: fluid(16, 24);
+    margin-bottom: space(4);
+    background: color(white);
+    border-radius: radius(sm);
+  }
+
+  &__future-title {
+    margin: 0;
+    font-size: fluid(14, 15);
+    font-weight: 700;
+    color: color(pink-deep);
+    letter-spacing: 0.04em;
+
+    &:not(:first-child) {
+      margin-top: space(3);
+    }
+  }
+
+  &__steps {
+    display: grid;
+    counter-reset: career-step;
+  }
+
+  // 番号の丸を縦線でつなぎ、上から順に進む流れを見せる
+  &__step {
+    position: relative;
+    display: grid;
+    gap: space(1);
+    padding: 0 0 space(4) space(7);
+    counter-increment: career-step;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      color: color(white);
+      content: counter(career-step);
+      background: color(pink);
+      border-radius: 50%;
+    }
+
+    &:not(:last-child)::after {
+      position: absolute;
+      top: 28px;
+      bottom: 0;
+      left: 13px;
+      width: 2px;
+      content: "";
+      background: color(pink-light);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    strong {
+      font-size: fluid(16, 18);
+      line-height: 28px;
+    }
+
+    span {
+      font-size: fluid(14, 15);
+      line-height: 1.7;
+    }
+  }
+
+  &__places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+
+    li {
+      padding: space(1) space(3);
+      font-size: fluid(13, 14);
+      font-weight: 700;
+      line-height: 1.6;
+      color: color(pink-deep);
+      background: color(white);
+      border: 1px solid color(pink);
+      border-radius: radius(pill);
+    }
+  }
+
+  &__paths-note {
+    margin-top: space(4);
+    font-size: 13px;
+    line-height: 1.8;
+    color: color(muted);
+  }
+
   &__support {
     margin-top: space(6);
     text-align: center;

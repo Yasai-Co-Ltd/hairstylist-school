@@ -49,16 +49,14 @@
     }
   }
 
-  .c-tuition-formula {
-    margin-bottom: 0;
-  }
+  &__source {
+    font-size: fluid(13, 14);
+    line-height: 1.8;
 
-  .c-tuition-formula strong {
-    font-size: fluid(22, 28);
-  }
-
-  .c-tuition-formula p:last-child strong {
-    font-size: fluid(26, 36);
+    a {
+      color: color(pink-deep);
+      text-decoration: underline;
+    }
   }
 
   &__action {
