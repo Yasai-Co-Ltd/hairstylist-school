@@ -23,10 +23,14 @@ const toPagePath = (filename) =>
 // ルート直下と各ディレクトリの index.html をすべてページとしてビルドする
 // about/index.html（STEP 13）・course/index.html（STEP 14）・admission/index.html（STEP 15）・contact/index.html（STEP 16）も自動検出する。
 // 例: index.html / about/index.html / admission/index.html
+// 内容がそろうまで公開しないページ（ビルドに含めない。開発サーバーでは引き続き開ける）。
+// 公開するときは、ここから外し、header.html・footer-bottom.html のナビの hidden も外す。
+const UNPUBLISHED_PAGES = ["about"];
 const pages = Object.fromEntries(
   globSync("**/index.html", {
     cwd: root,
-    exclude: (name) => ["node_modules", "dist", "docs", "public", "src"].includes(name),
+    exclude: (name) =>
+      ["node_modules", "dist", "docs", "public", "src", ...UNPUBLISHED_PAGES].includes(name),
   }).map((file) => [file.replace(/\/?index\.html$/, "") || "top", resolve(root, file)]),
 );
 

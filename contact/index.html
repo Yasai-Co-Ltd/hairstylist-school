@@ -382,7 +382,12 @@
             </form>
             <aside class="p-contact-support" aria-labelledby="contact-support-heading">
               <h2 id="contact-support-heading" class="u-visually-hidden">その他の相談方法</h2>
-              <section class="p-contact-support__card" aria-labelledby="contact-phone-heading">
+              <!-- 電話番号・受付時間が未確定のため非表示。確定後に hidden を外す -->
+              <section
+                class="p-contact-support__card"
+                aria-labelledby="contact-phone-heading"
+                hidden
+              >
                 <h3 class="p-contact-support__title" id="contact-phone-heading">
                   お電話でのご相談
                 </h3>

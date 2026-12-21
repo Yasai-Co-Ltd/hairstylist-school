@@ -66,6 +66,11 @@
       gap: space(10);
     }
 
+    // アクセスを非表示にしている間は、学校概要を1列で広げる
+    &__columns:has(> section[hidden]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     &__row {
       grid-template-columns: 144px minmax(0, 1fr);
     }

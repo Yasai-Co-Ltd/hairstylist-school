@@ -7,7 +7,8 @@
     <div class="l-header__pc-cluster u-pc-only">
       <nav class="l-header__nav" aria-label="メインナビゲーション">
         <ul class="l-header__nav-list">
-          <li class="l-header__nav-item">
+          <!-- 学校紹介は内容がそろうまで非公開。公開時に hidden を外す（vite.config.js の UNPUBLISHED_PAGES も） -->
+          <li class="l-header__nav-item" hidden>
             <a class="l-header__nav-link" href="/about/">学校紹介</a>
           </li>
           <li class="l-header__nav-item">
@@ -87,7 +88,8 @@
     <div class="l-header-menu__inner">
       <nav class="l-header-menu__nav" aria-label="メインナビゲーション">
         <ul class="l-header-menu__nav-list">
-          <li class="l-header-menu__nav-item">
+          <!-- 学校紹介は内容がそろうまで非公開。公開時に hidden を外す（vite.config.js の UNPUBLISHED_PAGES も） -->
+          <li class="l-header-menu__nav-item" hidden>
             <a class="l-header-menu__nav-link" href="/about/">学校紹介</a>
           </li>
           <li class="l-header-menu__nav-item">

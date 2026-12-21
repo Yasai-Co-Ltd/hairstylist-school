@@ -8,6 +8,11 @@ html {
   text-size-adjust: 100%;
 }
 
+// display を指定した要素でも、hidden 属性を付けたら必ず非表示にする
+[hidden] {
+  display: none !important;
+}
+
 body,
 h1,
 h2,

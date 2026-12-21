@@ -25,11 +25,13 @@
           stroke-linecap="round"
         />
       </svg>
-      <address class="l-footer__address">[住所] TEL [電話番号]</address>
+      <!-- 住所・電話番号が未確定のため非表示。確定後に hidden を外す -->
+      <address class="l-footer__address" hidden>[住所] TEL [電話番号]</address>
     </div>
     <nav class="l-footer__nav" aria-label="フッターナビゲーション">
       <ul class="l-footer__nav-list">
-        <li>
+        <!-- 学校紹介は内容がそろうまで非公開。公開時に hidden を外す（vite.config.js の UNPUBLISHED_PAGES も） -->
+        <li hidden>
           <a class="l-footer__nav-link" href="/about/">
             学校紹介
             <svg
