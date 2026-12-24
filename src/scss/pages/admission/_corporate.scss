@@ -195,32 +195,91 @@
   }
 
   &__total {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: space(4) space(3);
-    margin-block: space(5) space(3);
-    font-size: fluid(14, 18);
+    display: grid;
+    margin-block: space(6) space(3);
+    overflow: hidden;
     font-weight: 700;
-    border: 2px solid color(pink-deep);
+    text-align: center;
+    background: color(pink-pale);
     border-radius: radius(sm);
 
     @include mq(md) {
-      flex-direction: row;
-      gap: space(6);
-      justify-content: center;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+
+  &__total-label {
+    display: grid;
+    align-content: center;
+    padding: space(3) space(4);
+    font-size: fluid(16, 24);
+    line-height: 1.5;
+    color: color(white);
+    background: color(pink-deep);
+
+    small {
+      font-size: 0.75em;
     }
 
+    @include mq-down(md) {
+      display: block;
+    }
+
+    @include mq(md) {
+      padding: space(5) space(8) space(5) space(5);
+      clip-path: polygon(0 0, 100% 0, calc(100% - #{space(6)}) 100%, 0 100%);
+    }
+  }
+
+  &__total-body {
+    padding: space(4) space(3) space(5);
+
+    @include mq(md) {
+      padding-block: space(5) space(6);
+    }
+  }
+
+  &__total-formula {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 space(2);
+    justify-content: center;
+    font-size: fluid(13, 16);
+    letter-spacing: 0;
+
+    b {
+      color: color(pink-deep);
+    }
+  }
+
+  &__total-amount {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    margin-top: space(1);
+    line-height: 1.17;
+    color: color(pink);
+    white-space: nowrap;
+
     strong {
-      font-size: fluid(36, 52);
-      line-height: 1.4;
-      color: color(pink);
-      white-space: nowrap;
+      font: italic 700 fluid(52, 84) / 1.17 $font-num;
+      letter-spacing: -0.03em;
     }
 
     small {
-      margin-left: space(1);
-      font-size: fluid(16, 20);
+      margin-left: space(2);
+      font-size: fluid(22, 32);
+    }
+
+    // 数字の下に敷く黄色のマーカー
+    svg {
+      position: absolute;
+      bottom: 0;
+      left: -4%;
+      z-index: -1;
+      width: 108%;
+      height: fluid(14, 22);
+      color: color(tape);
     }
   }
 
